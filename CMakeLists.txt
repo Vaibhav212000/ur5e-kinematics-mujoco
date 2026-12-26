@@ -14,3 +14,7 @@ find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 add_executable(frames_demo src/frames_demo.cpp)
 target_include_directories(frames_demo PRIVATE include)
 target_link_libraries(frames_demo PRIVATE Eigen3::Eigen)
+
+add_executable(fk_demo src/fk_demo.cpp)
+target_include_directories(fk_demo PRIVATE include)
+target_link_libraries(fk_demo PRIVATE Eigen3::Eigen)

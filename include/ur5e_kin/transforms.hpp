@@ -47,4 +47,15 @@ inline Eigen::Vector3d eulerZYX(const Eigen::Matrix3d& R) {
   return Eigen::Vector3d(yaw, pitch, roll);
 }
 
+
+// 4x4 transform that only rotates
+inline Eigen::Matrix4d rotation(const Eigen::Matrix3d& R) {
+  return homogeneous(R, Eigen::Vector3d::Zero());
+}
+
+// 4x4 transform that only translates
+inline Eigen::Matrix4d translation(const Eigen::Vector3d& p) {
+  return homogeneous(Eigen::Matrix3d::Identity(), p);
+}
+
 }
